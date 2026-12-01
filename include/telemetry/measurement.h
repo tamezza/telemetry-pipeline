@@ -7,7 +7,7 @@ namespace telemetry {
 
 struct Measurement {
     std::string sensor_id;
-    double value;
+    double value = 0.0;
     std::chrono::steady_clock::time_point timestamp;
 };
 

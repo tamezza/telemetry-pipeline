@@ -15,16 +15,13 @@ TEST(TemperatureSensor, SameSeedGivesSameReadings) {
 
 // The reading carries the sensor's id given to the constructor
 TEST(TemperatureSensor, ReadingCarriesSensorId) {
-    TemperatureSensor sensor("temp-42");          // arrange
+    TemperatureSensor sensor("temp-42");          
 
-    const auto m = sensor.read();                 // act
+    const auto m = sensor.read();                 
 
-    EXPECT_EQ(m.sensor_id, "temp-42");            // assert
+    EXPECT_EQ(m.sensor_id, "temp-42");            
 }
 // Every value stays in a plausible range
-// arrange: create one sensor
-// act + assert: loop 1000 times; each time, read a value and
- // check it is greater than 13.0 and less than 27.0
 TEST(TemperatureSensor, ValuesStayInPlausibleRange) {
     TemperatureSensor sensor("temp-1");
 

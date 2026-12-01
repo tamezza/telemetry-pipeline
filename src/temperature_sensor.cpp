@@ -1,5 +1,8 @@
 #include "telemetry/temperature_sensor.h"
 
+#include <chrono>
+#include <cmath>
+#include <utility>
 #include <cmath>
 
 namespace telemetry {
