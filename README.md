@@ -90,3 +90,8 @@ clean under AddressSanitizer and ThreadSanitizer.
 
 - Version 1 (this repository): PC application with simulated sensors.
 - Version 2 (planned): the same core on a microcontroller with a real sensor, replacing only the sensor layer.
+
+## Author
+
+Thiziri Amezza  
+[GitHub](https://github.com/tamezza) · [LinkedIn](https://www.linkedin.com/in/amezzathiziri)
