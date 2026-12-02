@@ -1,4 +1,5 @@
 # telemetry-pipeline
+![CI](https://github.com/tamezza/telemetry-pipeline/actions/workflows/ci.yml/badge.svg)
 
 A multithreaded sensor telemetry pipeline in C++17. Simulated sensors produce
 measurements in their own threads, a bounded thread-safe queue carries them to
