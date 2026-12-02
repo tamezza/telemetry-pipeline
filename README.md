@@ -29,12 +29,12 @@ flowchart LR
 
 ## Build and run
 
-Requirements: CMake 3.16 or newer and a C++17 compiler (tested with GCC 13 and
-AppleClang 17). GoogleTest is downloaded automatically by CMake.
+Requirements: CMake 3.21 or newer and a C++17 compiler (tested with GCC 13 and AppleClang 17). 
+GoogleTest is downloaded automatically by CMake.
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
+cmake --preset debug
+cmake --build --preset debug
 ./build/telemetry
 ```
 
@@ -90,6 +90,10 @@ clean under AddressSanitizer and ThreadSanitizer.
 
 - Version 1 (this repository): PC application with simulated sensors.
 - Version 2 (planned): the same core on a microcontroller with a real sensor, replacing only the sensor layer.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
 
 ## Author
 
