@@ -46,3 +46,17 @@ TEST(RingBuffer, WrapsAround) {
     EXPECT_EQ(buf.pop(), 3);
     EXPECT_TRUE(buf.empty());
 }
+
+TEST(RingBuffer, MovedFromBufferIsEmpty) {
+    RingBuffer<int> a(2);
+    a.push(1);
+
+    RingBuffer<int> b = std::move(a);
+
+    EXPECT_EQ(b.pop(), 1);        // b received the content
+    EXPECT_TRUE(a.empty());       // a should have nothing left
+    EXPECT_EQ(a.pop(), std::nullopt);   // safe to call, returns nothing
+    EXPECT_FALSE(a.push(5));            // capacity is now 0, push refused
+}
+
+

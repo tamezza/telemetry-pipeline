@@ -14,6 +14,31 @@ public:
     explicit RingBuffer(std::size_t capacity)
         : data_(std::make_unique<T[]>(capacity)), capacity_(capacity) {}
 
+    // One owner only: copying is forbidden.
+    RingBuffer(const RingBuffer&) = delete;
+    RingBuffer& operator=(const RingBuffer&) = delete;
+
+    // Moving transfers the storage and leaves the source empty.
+    RingBuffer(RingBuffer&& other) noexcept
+        : data_(std::move(other.data_)),
+          capacity_(std::exchange(other.capacity_, 0)),
+          head_(std::exchange(other.head_, 0)),
+          tail_(std::exchange(other.tail_, 0)),
+          size_(std::exchange(other.size_, 0)) {}
+
+    RingBuffer& operator=(RingBuffer&& other) noexcept {
+        if (this != &other) {
+            data_ = std::move(other.data_);
+            capacity_ = std::exchange(other.capacity_, 0);
+            head_ = std::exchange(other.head_, 0);
+            tail_ = std::exchange(other.tail_, 0);
+            size_ = std::exchange(other.size_, 0);
+        }
+        return *this;
+    }
+
+    ~RingBuffer() = default;
+
     bool push(T item) {
         if (full()) {
             return false;
