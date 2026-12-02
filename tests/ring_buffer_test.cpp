@@ -1,4 +1,6 @@
 #include <gtest/gtest.h>
+#include <optional>
+#include <utility>
 
 #include "telemetry/ring_buffer.h"
 
