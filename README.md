@@ -91,6 +91,10 @@ clean under AddressSanitizer and ThreadSanitizer.
 - Version 1 (this repository): PC application with simulated sensors.
 - Version 2 (planned): the same core on a microcontroller with a real sensor, replacing only the sensor layer.
 
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
+
 ## Author
 
 Thiziri Amezza  
