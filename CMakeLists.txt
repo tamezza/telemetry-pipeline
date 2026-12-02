@@ -24,7 +24,8 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 add_executable(unit_tests
   tests/temperature_sensor_test.cpp
-  tests/ring_buffer_test.cpp)
+  tests/ring_buffer_test.cpp
+  tests/thread_safe_queue_test.cpp)
 target_link_libraries(unit_tests PRIVATE telemetry_core GTest::gtest_main project_warnings)
 include(GoogleTest)
 gtest_discover_tests(unit_tests)
