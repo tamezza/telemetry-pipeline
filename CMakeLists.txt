@@ -6,6 +6,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+set(TELEMETRY_SANITIZE "" CACHE STRING "Sanitizer to enable: address, thread or undefined")
+if(TELEMETRY_SANITIZE)
+  add_compile_options(-fsanitize=${TELEMETRY_SANITIZE} -fno-omit-frame-pointer)
+  add_link_options(-fsanitize=${TELEMETRY_SANITIZE})
+endif()
+
 add_library(project_warnings INTERFACE)
 target_compile_options(project_warnings INTERFACE -Wall -Wextra -Wpedantic -Werror)
 add_library(telemetry_core
