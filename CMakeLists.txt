@@ -6,12 +6,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+add_library(project_warnings INTERFACE)
+target_compile_options(project_warnings INTERFACE -Wall -Wextra -Wpedantic -Werror)
 add_library(telemetry_core src/temperature_sensor.cpp)
 target_include_directories(telemetry_core PUBLIC include)
-target_compile_options(telemetry_core PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_libraries(telemetry_core PRIVATE project_warnings)
 
 add_executable(telemetry src/main.cpp)
-target_link_libraries(telemetry PRIVATE telemetry_core)
+target_link_libraries(telemetry PRIVATE telemetry_core project_warnings)
 
 include(FetchContent)
 FetchContent_Declare(googletest
@@ -20,7 +22,9 @@ FetchContent_Declare(googletest
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(unit_tests tests/temperature_sensor_test.cpp)
-target_link_libraries(unit_tests PRIVATE telemetry_core GTest::gtest_main)
+add_executable(unit_tests
+  tests/temperature_sensor_test.cpp
+  tests/ring_buffer_test.cpp)
+target_link_libraries(unit_tests PRIVATE telemetry_core GTest::gtest_main project_warnings)
 include(GoogleTest)
 gtest_discover_tests(unit_tests)
