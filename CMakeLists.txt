@@ -12,8 +12,11 @@ add_library(telemetry_core
   src/temperature_sensor.cpp
   src/pressure_sensor.cpp
   src/processor.cpp
-  src/csv_writer.cpp)
+  src/csv_writer.cpp
+  src/pipeline.cpp)
 target_include_directories(telemetry_core PUBLIC include)
+find_package(Threads REQUIRED)
+target_link_libraries(telemetry_core PUBLIC Threads::Threads)
 target_link_libraries(telemetry_core PRIVATE project_warnings)
 
 add_executable(telemetry src/main.cpp)
@@ -32,7 +35,8 @@ add_executable(unit_tests
   tests/thread_safe_queue_test.cpp
   tests/sensor_test.cpp
   tests/processor_test.cpp
-  tests/csv_writer_test.cpp)
+  tests/csv_writer_test.cpp
+  tests/pipeline_test.cpp)
 target_link_libraries(unit_tests PRIVATE telemetry_core GTest::gtest_main project_warnings)
 include(GoogleTest)
 gtest_discover_tests(unit_tests)
