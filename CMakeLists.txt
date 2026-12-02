@@ -8,7 +8,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_library(project_warnings INTERFACE)
 target_compile_options(project_warnings INTERFACE -Wall -Wextra -Wpedantic -Werror)
-add_library(telemetry_core src/temperature_sensor.cpp)
+add_library(telemetry_core
+  src/temperature_sensor.cpp
+  src/pressure_sensor.cpp)
 target_include_directories(telemetry_core PUBLIC include)
 target_link_libraries(telemetry_core PRIVATE project_warnings)
 
@@ -25,7 +27,8 @@ enable_testing()
 add_executable(unit_tests
   tests/temperature_sensor_test.cpp
   tests/ring_buffer_test.cpp
-  tests/thread_safe_queue_test.cpp)
+  tests/thread_safe_queue_test.cpp
+  tests/sensor_test.cpp)
 target_link_libraries(unit_tests PRIVATE telemetry_core GTest::gtest_main project_warnings)
 include(GoogleTest)
 gtest_discover_tests(unit_tests)

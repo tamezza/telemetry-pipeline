@@ -3,16 +3,16 @@
 #include <random>
 #include <string>
 
-#include "telemetry/measurement.h"
+#include "telemetry/sensor.h"
 
 namespace telemetry {
 
-class TemperatureSensor {
+class TemperatureSensor : public Sensor { 
 public:
     explicit TemperatureSensor(std::string id, unsigned seed = 42);
 
-    Measurement read();
-    const std::string& id() const { return id_; }
+    Measurement read() override;
+    const std::string& id() const override { return id_; }
 
 private:
     std::string id_;
