@@ -3,7 +3,6 @@
 #include <chrono>
 #include <cmath>
 #include <utility>
-#include <cmath>
 
 namespace telemetry {
 

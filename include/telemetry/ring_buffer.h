@@ -57,7 +57,7 @@ public:
         head_ = (head_ + 1) % capacity_;
         --size_;
         return item;
-}
+    }
 
     std::size_t size() const { return size_; }
     std::size_t capacity() const { return capacity_; }
